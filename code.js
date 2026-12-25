@@ -4,10 +4,13 @@ const list = document.getElementById("list");
 const orderList = document.getElementById("orderList");
 const hideListBtn = document.getElementById("hideListBtn");
 
-document.querySelectorAll(".item").forEach(item => {
-	item.onclick = () => {
-		addItem(item.dataset.name, item.dataset.price);
-	};
+// Event delegation: product cards are loaded asynchronously from products.json.
+const mainElement = document.getElementById("main");
+mainElement.addEventListener("click", event => {
+    const item = event.target.closest(".item");
+    if (item && mainElement.contains(item)) {
+        addItem(item.dataset.name, item.dataset.price);
+    }
 });
 
 hideListBtn.addEventListener("click", () => {
@@ -35,26 +38,26 @@ function addItem(name, price) {
 }
 
 function updateList() {
-	clearList();
-	console.log(cart);
-	for (let i = 0; i < cart.length; i++) {
-		orderList.innerHTML += `<li>${cart[i].name} x${cart[i].quantity}</li>`;
-	}
+    clearList();
+    console.log(cart);
+    for (let i = 0; i < cart.length; i++) {
+        orderList.innerHTML += `<li>${cart[i].name} x${cart[i].quantity}</li>`;
+    }
 }
 
 function clearList() {
-	if (cart.length === 0) { orderList.innerHTML = "<li>Empty...</li>"; }
-	else { orderList.innerHTML = ""; }
-	console.log("List Cleared.");
+    if (cart.length === 0) { orderList.innerHTML = "<li>Empty...</li>"; }
+    else { orderList.innerHTML = ""; }
+    console.log("List Cleared.");
 }
 
 function clearCart() {
-	cart = [];
+    cart = [];
 }
 
 function clearOrder() {
-	clearCart();
-	updateList();
+    clearCart();
+    updateList();
 }
 
 function buy() {
