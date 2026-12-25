@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Coffee List</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>The Coffee List</h1>
+    </header>
+
+    <main id="main">
+    </main>
+
+    <div id="list">
+        <h3>Shopping List</h3>
+        <ul id="orderList">
+            <li>Empty...</li>
+        </ul>
+
+        <div id="hideListBtn" class="close-btn">
+            <div class="cross-one"></div>
+            <div class="cross-two"></div>
+        </div>
+        <button class="accept-btn" onclick="buy()">A</button>
+        <button class="remove-btn" onclick="clearOrder()">R</button>
+    </div>
+
+    <script src="init.js"></script>
+    <script src="code.js"></script>
+</body>
+</html>
