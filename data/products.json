@@ -24,6 +24,11 @@
       "name": "Hot Chocolate",
       "price": 2.5,
       "image": "./Images/hot-chocolate.jpg"
+    },
+    {
+      "name": "Name",
+      "price": 52.023,
+      "image": "Images/uploads/img_20260712_221422_242.jpg"
     }
   ]
 }
