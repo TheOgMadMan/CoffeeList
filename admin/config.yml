@@ -1,0 +1,34 @@
+backend:
+  name: turbo-github
+  turbo_site_id: 9aa35b78-559f-4d6d-9ef0-e7779def9706
+  branch: main
+
+# Uploaded product images are committed into this folder in the GitHub repo.
+# The public path is relative so it works under /CoffeeList/ on GitHub Pages.
+media_folder: "Images/uploads"
+public_folder: "Images/uploads"
+
+collections:
+  - name: "catalog"
+    label: "Product Catalog"
+    files:
+      - name: "products"
+        label: "Products"
+        file: "data/products.json"
+        fields:
+          - label: "Products"
+            name: "products"
+            widget: "list"
+            summary: "{{fields.name}} — ${{fields.price}}"
+            fields:
+              - label: "Product Name"
+                name: "name"
+                widget: "string"
+              - label: "Price (USD)"
+                name: "price"
+                widget: "number"
+                value_type: "float"
+                min: 0
+              - label: "Product Image"
+                name: "image"
+                widget: "image"

@@ -1,0 +1,29 @@
+{
+  "products": [
+    {
+      "name": "Black Coffee",
+      "price": 2.99,
+      "image": "./Images/black-coffee.jpg"
+    },
+    {
+      "name": "Cappuccino",
+      "price": 3.99,
+      "image": "./Images/cappuccino.jpg"
+    },
+    {
+      "name": "Espresso",
+      "price": 4.99,
+      "image": "./Images/espresso.jpg"
+    },
+    {
+      "name": "Green Tea",
+      "price": 2.99,
+      "image": "./Images/green-tea.jpg"
+    },
+    {
+      "name": "Hot Chocolate",
+      "price": 2.5,
+      "image": "./Images/hot-chocolate.jpg"
+    }
+  ]
+}
