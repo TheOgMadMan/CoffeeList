@@ -1,33 +1,52 @@
 const main = document.getElementById("main");
 
-const products = [
-	{
-		name: "Black Coffee",
-		price: 2.99,
-		image: "./Images/black-coffee.jpg"
-	},
-	{
-		name: "Cappuccino",
-		price: 3.99,
-		image: "./Images/cappuccino.jpg"
-	},
-	{
-		name: "Espresso",
-		price: 4.99,
-		image: "./Images/espresso.jpg"
-	},
-	{
-		name: "Green Tea",
-		price: 2.99,
-		image: "./Images/green-tea.jpg"
-	},
-	{
-		name: "Hot Chocolate",
-		price: 2.50,
-		image: "./Images/hot-chocolate.jpg"
-	}
-];
+async function loadProducts() {
+    try {
+        const response = await fetch("./data/products.json", { cache: "no-cache" });
 
-for (let i = 0; i < products.length; i++){
-	main.innerHTML += `<div class="item" data-name="${products[i].name}" data-price="${products[i].price}"><img src="${products[i].image}" alt="${products[i].name} Image"><div class="item-desc"><h2>${products[i].name}</h2><p>$${products[i].price}</p></div></div>`;
+        if (!response.ok) {
+            throw new Error(`Could not load products.json (${response.status})`);
+        }
+
+        const data = await response.json();
+        const products = Array.isArray(data.products) ? data.products : [];
+
+        main.replaceChildren();
+
+        products.forEach(product => {
+            const item = document.createElement("div");
+            item.className = "item";
+            item.dataset.name = String(product.name ?? "");
+            item.dataset.price = String(product.price ?? "");
+
+            const image = document.createElement("img");
+            image.src = String(product.image ?? "");
+            image.alt = `${item.dataset.name} Image`;
+
+            const description = document.createElement("div");
+            description.className = "item-desc";
+
+            const name = document.createElement("h2");
+            name.textContent = item.dataset.name;
+
+            const price = document.createElement("p");
+            const numericPrice = Number(product.price);
+            price.textContent = Number.isFinite(numericPrice)
+                ? `$${numericPrice.toFixed(2)}`
+                : "$0.00";
+
+            description.append(name, price);
+            item.append(image, description);
+            main.append(item);
+        });
+
+        if (products.length === 0) {
+            main.textContent = "No products have been added yet.";
+        }
+    } catch (error) {
+        console.error("Product loading failed:", error);
+        main.textContent = "Products could not be loaded. Please try again later.";
+    }
 }
+
+loadProducts();
